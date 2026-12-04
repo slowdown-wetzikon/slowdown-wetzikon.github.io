@@ -4762,8 +4762,17 @@ var qrcode = function() {
   }
   window.addEventListener('resize', function () { if (aktuell === 'start' && st.streets.length) setView(view, false); });
   karteBauen(); felderFuellen();
-  var h0 = location.hash.slice(1);
-  var s0 = h0 ? ziel(h0) : (st.streets.length && !kontaktFehler().length && st.geladen ? 'paket' : 'start');
+  // Strasse von der Startseite (paket?strasse=...): passt sie genau, gleich übernehmen, sonst Vorschläge zeigen
+  var mitgebracht = '';
+  try { mitgebracht = (new URLSearchParams(location.search).get('strasse') || '').trim().slice(0, 80); } catch (e) { /* alte Browser */ }
+  if (location.search) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* egal */ } }
+  if (mitgebracht) {
+    var treffer = LISTE.filter(function (s) { return s.key === norm(mitgebracht); })[0];
+    if (treffer) { if (st.streets.indexOf(treffer.n) < 0) st.streets = []; dazu(treffer.n); }
+    else setTimeout(function () { q.value = mitgebracht; q.focus(); acZeigen(); }, 50);
+  }
+  var h0 = mitgebracht ? '' : location.hash.slice(1);
+  var s0 = mitgebracht ? 'start' : h0 ? ziel(h0) : (st.streets.length && !kontaktFehler().length && st.geladen ? 'paket' : 'start');
   zeige(s0);
   if (h0 !== s0 && (h0 || s0 !== 'start')) { try { history.replaceState(null, '', '#' + s0); } catch (e) { try { location.hash = s0; } catch (e2) { /* egal */ } } }
   gestartet = true;

@@ -62,22 +62,52 @@ main{display:block}
 .klein{font-size:.88rem}
 @media (max-width:720px){.inhalt{padding:56px 22px 10px}.knoepfe{gap:16px;margin-top:40px}.knopf{width:100%;min-height:88px}}
 
-/* Startseite: Foto hinter Kopf und Titel, wie früher das Seevideo */
+/* Startseite: Foto hinter Kopf und Petition, wie früher das Seevideo */
 .startbild{position:relative;min-height:100vh;display:flex;flex-direction:column;background:var(--gruen) url(schulweg-1280.jpg) center 62%/cover no-repeat}
-.startbild::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(203,229,226,.93) 0,rgba(203,229,226,.86) 200px,rgba(203,229,226,0) 330px),linear-gradient(180deg,rgba(2,30,26,0) 200px,rgba(2,30,26,.5) 420px,rgba(2,30,26,.55) 100%)}
+.startbild::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(203,229,226,.94) 0,rgba(203,229,226,.9) 232px,rgba(203,229,226,0) 300px),linear-gradient(180deg,rgba(2,30,26,0) 232px,rgba(2,30,26,.62) 340px,rgba(2,30,26,.6) 100%)}
 .startbild > *{position:relative}
-.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 20px 60px;color:#fff}
-.hero h1{color:#fff;font-weight:400;text-transform:uppercase;font-size:clamp(2rem,5vw,3.1rem);line-height:1.4;max-width:1000px}
-.hero p{margin-top:34px;text-transform:uppercase;letter-spacing:.1em;font-size:clamp(1rem,2.2vw,1.375rem);line-height:2;max-width:820px}
-.hero .knoepfe{justify-content:center;margin-top:90px}
-@media (max-width:720px){.startbild{min-height:0}.hero{padding:56px 20px 40px}.hero .knoepfe{margin-top:44px}}
+.hero{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:48px;align-items:center;width:100%;max-width:1200px;margin:0 auto;padding:34px 38px 64px;color:#fff}
+.hero h1{color:#fff;font-weight:400;font-size:clamp(2.1rem,3.5vw,2.9rem);line-height:1.15}
+.hero-lead{margin-top:18px;font-size:1.2rem;line-height:1.6;max-width:34em}
+.strassenform{margin-top:28px;max-width:640px}
+.strassenform label{display:block;font-size:1.15rem;margin-bottom:8px}
+.strassenform .zeile{display:flex;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.strassenform input{flex:1;min-width:0;height:66px;padding:0 20px;border:0;border-radius:0;background:#fff;color:var(--gruen);font:1.2rem var(--schrift)}
+.strassenform input::placeholder{color:#6f8f88}
+.strassenform button{height:66px;padding:0 30px;border:0;border-radius:0;background:var(--magenta);color:#fff;font:1.08rem var(--schrift);letter-spacing:.06em;white-space:nowrap;cursor:pointer}
+.strassenform button:hover{background:var(--magenta-dunkel)}
+.hero-klein{margin-top:18px;font-size:1rem}
+.hero-klein a{color:#fff}
+.hero-bild{display:block}
+.hero-bild img{width:100%}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:26px;padding:40px 22px 48px}
+  .hero-bild{max-width:360px;width:100%;margin:0 auto}
+}
+@media (max-width:720px){
+  .startbild{min-height:0}
+  .startbild::before{background:linear-gradient(180deg,rgba(203,229,226,.94) 0,rgba(203,229,226,.9) 196px,rgba(203,229,226,0) 250px),linear-gradient(180deg,rgba(2,30,26,0) 196px,rgba(2,30,26,.66) 290px,rgba(2,30,26,.64) 100%)}
+  .hero h1{font-size:clamp(1.85rem,7.6vw,2.3rem)}
+  .hero-lead{font-size:1.08rem;margin-top:16px}
+  .strassenform{margin-top:26px}
+  .strassenform .zeile{flex-direction:column}
+  .strassenform input{flex:none;width:100%;height:58px;font-size:1.1rem}
+  .strassenform button{height:58px;font-size:1.05rem}
+}
 
 .paketblock{max-width:var(--breit);margin:0 auto;padding:110px 38px 0}
-.paketblock > p{margin-top:20px;font-size:20px;line-height:1.8}
+.paketblock > p{margin-top:44px;font-size:20px;line-height:1.8}
 .schritte3{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
 .schritte3 li{counter-increment:s;font-size:18px;line-height:1.5}
 .schritte3 li::before{content:counter(s) ".";display:block;font:300 64px/1 var(--titel);margin-bottom:10px}
-@media (max-width:720px){.paketblock{padding:60px 22px 0}.schritte3{grid-template-columns:1fr;gap:12px}.schritte3 li{display:flex;gap:18px;align-items:center}.schritte3 li::before{margin:0;font-size:44px;min-width:46px}}
+@media (max-width:720px){.paketblock{padding:60px 22px 0}.paketblock > p{margin-top:30px;font-size:18px}.schritte3{grid-template-columns:1fr;gap:12px}.schritte3 li{display:flex;gap:18px;align-items:center}.schritte3 li::before{margin:0;font-size:44px;min-width:46px}}
+
+/* Werde aktiv: wie früher der Titel auf der Startseite */
+.aktiv{max-width:var(--breit);margin:0 auto;padding:120px 38px 20px;text-align:center}
+.aktiv h2{text-transform:uppercase;font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.4}
+.aktiv p{margin-top:24px;text-transform:uppercase;letter-spacing:.1em;font-size:clamp(1rem,2vw,1.2rem);line-height:2}
+.aktiv .knoepfe{justify-content:center;margin-top:56px}
+@media (max-width:720px){.aktiv{padding:70px 22px 10px}}
 
 /* Dunkles Feld mit Schritten (Petition einreichen) */
 .band{max-width:var(--breit);margin:80px auto 0;background:var(--gruen);color:#fff;padding:52px 28px 56px}
