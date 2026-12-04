@@ -141,3 +141,5 @@ main{display:block}
 .fuss .rechts{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px 22px}
 @media (max-width:640px){.fuss .rechts{margin-left:0}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.fotos.zwei{grid-template-columns:repeat(2,1fr);max-width:var(--breit)}
+@media (max-width:640px){.fotos.zwei{grid-template-columns:1fr}}
